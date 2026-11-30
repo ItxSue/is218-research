@@ -13,7 +13,9 @@ Includes Flash Tap and Bench & Bolt case studies, résumé from the supplied rec
 - Safari opened the updated portfolio and exposed the headings, résumé, professional profiles and both project records.
 - Option-Tab focused Skip to content; Return navigated to #main.
 - Keyboard navigation reached Project grid view; Return switched its pressed state on and the case-study state off.
-- Local file and fragment checks are recorded by check_links.py.
+- `python portfolio/check_links.py` passed all 19 local file and fragment links.
+- Opened the live résumé, own GitHub profile and own LinkedIn profile in Safari.
+- Both published Integrated Build sections were verified after GitHub Pages deployment succeeded for commit 72c6f0a.
 - Desktop screenshot reviewed: readable navigation, heading, buttons and Integrated Build content.
 
 ## Remaining checks and class task
