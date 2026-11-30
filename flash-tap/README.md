@@ -1,4 +1,4 @@
-# Flash Tap — Review 2 first working slice
+# Flash Tap — Review 3 integrated build
 
 With Python 3.12, from this folder:
 
@@ -19,3 +19,9 @@ Codex implemented and checked the first slice. The peer feedback in issue #1 cov
 ## Pattern experiment
 
 The app factory pattern lets each focused check create an application with its own temporary database and simulate a new app instance. A module-global app and database path is simpler for startup but makes independent checks share state. Retain create_app(database) because the restart and account-isolation checks use separate stores and instances.
+
+## Integrated Build
+
+See [Review 3 evidence](REVIEW3.md). Account settings updates the display name and optionally the password after current-password verification. The sign-in username remains unchanged. Sessions expire after 30 minutes of inactivity; expired writes return 401 and require a fresh sign-in. Form and round tokens rotate after an account update. Private responses use Cache-Control: no-store.
+
+This is a local classroom application. GitHub Pages serves the research and portfolio; it cannot run Flask. Use the setup above to run the app. Accounts and results stay in your local instance database. Do not reuse an important password in a classroom demo. Other already-signed-in sessions are not globally revoked by a password change; that is a future improvement.

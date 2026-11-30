@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flash Tap · Account settings</title>
+<style>body{font:18px/1.6 system-ui;background:#f7f6f0;color:#14362e;max-width:32rem;margin:2rem auto;padding:1rem}input,button{display:block;box-sizing:border-box;width:100%;font:inherit;padding:.7rem;margin:.4rem 0 1rem}button{background:#006052;color:white;border:0}a{color:#006052}:focus-visible{outline:3px solid #ad4e00;outline-offset:3px}</style></head>
+<body><a href="{{ url_for('game') }}">Return to practice and history</a><h1>Account settings</h1>
+<p>Your sign-in username stays the same. Enter your current password to save changes.</p>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+{% if message %}<p role="status">{{ message }}</p>{% endif %}
+<form method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label for="display_name">Display name</label><input id="display_name" name="display_name" value="{{ display_name }}" required maxlength="60" autocomplete="nickname">
+<label for="current_password">Current password</label><input id="current_password" name="current_password" type="password" required autocomplete="current-password">
+<label for="new_password">New password (optional)</label><input id="new_password" name="new_password" type="password" minlength="10" maxlength="128" autocomplete="new-password" aria-describedby="password-help">
+<p id="password-help">Use 10–128 characters. Leave blank to keep your password.</p><button>Save account changes</button></form></body></html>

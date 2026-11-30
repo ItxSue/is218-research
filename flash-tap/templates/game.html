@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flash Tap · Practice</title>
 <style>body{font:18px/1.6 system-ui;background:#f7f6f0;color:#14362e;max-width:48rem;margin:2rem auto;padding:1rem}button{font:inherit;padding:.7rem 1.2rem;cursor:pointer}#round{width:100%;height:14rem;background:#006052;color:white;border:0;font-size:2rem}#round.ready{background:#d5ee9a;color:#14362e}#save{margin:1rem 0}a{color:#006052}</style></head>
-<body><h1>Flash Tap</h1><p>Focus the round button. Press Space or Enter to start. Wait for “TAP NOW”, then press again. Clicking also works.</p>
+<body><h1>Flash Tap</h1><p>Welcome, {{ display_name }}. <a href="{{ url_for('settings') }}">Account settings</a></p><p>Focus the round button. Press Space or Enter to start. Wait for “TAP NOW”, then press again. Clicking also works.</p>
 <button id="round">Start round</button><p id="status" role="status">Ready for a practice attempt.</p>
 <form id="save" method="post" action="{{ url_for('save_result') }}" hidden>
 <input type="hidden" name="csrf" value="{{ session.csrf }}"><input type="hidden" name="round_id" value="{{ session.round_id }}"><input id="milliseconds" type="hidden" name="milliseconds"><button>Save result</button>

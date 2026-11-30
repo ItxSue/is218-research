@@ -2,6 +2,7 @@
 import os
 import secrets
 import sqlite3
+from datetime import timedelta
 from pathlib import Path
 from flask import Flask, abort, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -11,19 +12,34 @@ def create_app(database=None):
     app = Flask(__name__)
     app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
     app.config.update(DATABASE=str(database or Path(app.instance_path)/"flash.sqlite3"),
-                      SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax")
+                      SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax",
+                      PERMANENT_SESSION_LIFETIME=timedelta(minutes=30))
     Path(app.config["DATABASE"]).parent.mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(app.config["DATABASE"]) as db:
         db.executescript("""
         CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, username TEXT UNIQUE NOT NULL, password TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS results(id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, milliseconds INTEGER NOT NULL, round_id TEXT UNIQUE NOT NULL);
         """)
+        if "display_name" not in {row[1] for row in db.execute("PRAGMA table_info(users)")}:
+            db.execute("ALTER TABLE users ADD COLUMN display_name TEXT NOT NULL DEFAULT ''")
+            db.execute("UPDATE users SET display_name=username")
 
     @app.before_request
     def csrf():
+        if "user_id" in session:
+            with sqlite3.connect(app.config["DATABASE"]) as db:
+                if not db.execute("SELECT id FROM users WHERE id=?", (session["user_id"],)).fetchone():
+                    session.clear()
         session.setdefault("csrf", secrets.token_hex(32))
+        if request.method == "POST" and request.path in {"/result", "/settings"} and "user_id" not in session:
+            abort(401, "Your session ended. Sign in again before saving or changing your account.")
         if request.method == "POST" and not secrets.compare_digest(request.form.get("csrf", ""), session["csrf"]):
             abort(400, "Reload and try again.")
+
+    @app.after_request
+    def private_response(response):
+        response.headers["Cache-Control"] = "no-store"
+        return response
 
     @app.route("/<action>", methods=["GET", "POST"])
     def account(action):
@@ -39,13 +55,14 @@ def create_app(database=None):
                 with sqlite3.connect(app.config["DATABASE"]) as db:
                     if action == "signup":
                         try:
-                            db.execute("INSERT INTO users(username,password) VALUES (?,?)", (username, generate_password_hash(password)))
+                            db.execute("INSERT INTO users(username,password,display_name) VALUES (?,?,?)", (username, generate_password_hash(password), username))
                         except sqlite3.IntegrityError:
                             error = "Choose another username."
                     user = db.execute("SELECT id,password FROM users WHERE username=?", (username,)).fetchone()
                 if not error and user and check_password_hash(user[1], password):
                     session.clear()
                     session.update(user_id=user[0], csrf=secrets.token_hex(32))
+                    session.permanent = True
                     return redirect(url_for("game"))
                 error = error or "Check your username and password."
         return render_template("account.html", action=action, error=error), 400 if error else 200
@@ -57,7 +74,36 @@ def create_app(database=None):
         session["round_id"] = secrets.token_hex(24)
         with sqlite3.connect(app.config["DATABASE"]) as db:
             results = db.execute("SELECT milliseconds FROM results WHERE user_id=? ORDER BY id DESC LIMIT 20", (session["user_id"],)).fetchall()
-        return render_template("game.html", results=results)
+            display_name = db.execute("SELECT display_name FROM users WHERE id=?", (session["user_id"],)).fetchone()[0]
+        return render_template("game.html", results=results, display_name=display_name)
+
+    @app.route("/settings", methods=["GET", "POST"])
+    def settings():
+        if "user_id" not in session:
+            return redirect(url_for("account", action="signin"))
+        error = message = None
+        with sqlite3.connect(app.config["DATABASE"]) as db:
+            user = db.execute("SELECT display_name,password FROM users WHERE id=?", (session["user_id"],)).fetchone()
+            if request.method == "POST":
+                display_name = request.form.get("display_name", "").strip()
+                password = request.form.get("new_password", "")
+                if not check_password_hash(user[1], request.form.get("current_password", "")):
+                    error = "Current password is incorrect. No changes were saved."
+                elif not 1 <= len(display_name) <= 60:
+                    error = "Use a display name of 1–60 characters."
+                elif password and not 10 <= len(password) <= 128:
+                    error = "Use a new password of 10–128 characters, or leave it blank."
+                else:
+                    db.execute("UPDATE users SET display_name=?,password=? WHERE id=?", (
+                        display_name, generate_password_hash(password) if password else user[1], session["user_id"]))
+                    # Rotate form and round tokens after sensitive account changes.
+                    user_id = session["user_id"]
+                    session.clear()
+                    session.update(user_id=user_id, csrf=secrets.token_hex(32))
+                    session.permanent = True
+                    user = (display_name, None)
+                    message = "Account updated. Your username and saved history are unchanged."
+        return render_template("settings.html", display_name=user[0], error=error, message=message), 400 if error else 200
 
     @app.post("/result")
     def save_result():

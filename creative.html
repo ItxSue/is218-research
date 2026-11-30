@@ -10,9 +10,18 @@
 <header>
   <nav aria-label="Companion research"><a href="career.html">Career research</a></nav>
   <h1>Can a browser reaction game give useful practice feedback?</h1>
-  <p>Flash Tap is a proposed practice tool for students who want a short, repeatable exercise and a private record of their own progress.</p>
+  <p>Flash Tap is a practice tool for students who want a short, repeatable exercise and a private record of their own progress.</p>
 </header>
 <main>
+  <section id="integrated-build">
+    <h2>Review 3 · Integrated Build</h2>
+    <p>Account access → reaction round → saved result → private history after signing in again. Account settings now let the owner update a display name and password after entering the current password. Usernames remain stable. Sessions expire after 30 minutes of inactivity.</p>
+    <p><a href="https://github.com/ItxSue/is218-research/tree/A99/flash-tap">App code and local setup</a> · <a href="https://github.com/ItxSue/is218-research/blob/A99/flash-tap/REVIEW3.md">Integrated Build test record</a> · <a href="portfolio/#integrated-build">Portfolio checkpoint</a> · <a href="career.html">Separate career research</a></p>
+    <p><strong>Checked November 29, 2026.</strong> Reproducible server checks passed wrong-password rejection, display-name and password changes, old-password rejection, a second account’s isolated history, forged owner input, expired-session saves, duplicate saves, invalid input and stored results after a new app instance. Deterministic JavaScript checks passed the round states. Safari verified an early-response message, Space activation through the text cue, and keyboard saving of a 4366 ms practice attempt. Automation delay makes that number unsuitable as a human reaction benchmark.</p>
+    <p><strong>Presentation and experiment.</strong> Retain a single focused action with text cues and a private list of recent attempts. The app factory experiment retained isolated databases over module-global storage; the same test creates a fresh app against the saved database and confirms the result survives. AI assistance produced the implementation and tests; recorded outcomes distinguish software checks from peer review.</p>
+    <p><strong>Limits and next step.</strong> Run locally using the README; GitHub Pages hosts this research record, not the Python server. Timing is supplied by the browser and is for personal practice. Current human review of the working account settings and a physical-phone run remain pending. In class, ask a classmate to save an attempt, return after signing out, and find the result, then swap roles.</p>
+  </section>
+
   <section>
     <h2>Review 2 · First working slice</h2>
     <p>The local Flask application now connects signup, sign-in, a reaction round, saving one result, and sign-out. Recent attempts are scoped to the signed-in account. <a href="flash-tap/README.md">Setup and checks</a> · <a href="https://github.com/ItxSue/is218-research/tree/A99/flash-tap">Application code</a> · <a href="portfolio/">Portfolio draft</a></p>

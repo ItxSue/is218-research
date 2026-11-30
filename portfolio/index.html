@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Suman Kanda · Portfolio draft</title>
+<title>Suman Kanda · Portfolio</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap');
 :root{font:17px/1.65 "Instrument Sans",system-ui,sans-serif;color:#15372e;background:#f6f4eb}
@@ -19,29 +19,37 @@ ul{padding-left:1.3rem}footer{border-top:1px solid #c3d0c7}a:focus-visible,butto
 </style>
 </head>
 <body>
+<a href="#main" style="display:block;padding:.5rem 1.5rem">Skip to content</a>
 <header>
-<nav aria-label="Portfolio links"><a href="https://github.com/ItxSue">GitHub</a><a href="https://www.linkedin.com/in/suman-kanda/">LinkedIn</a><a href="resume.html">Résumé draft</a><a href="../career.html">Career research</a><a href="../creative.html">Programming research</a></nav>
+<nav aria-label="Portfolio links"><a href="https://github.com/ItxSue">GitHub</a><a href="https://www.linkedin.com/in/suman-kanda/">LinkedIn</a><a href="resume.html">Résumé</a><a href="../career.html">Career research</a><a href="../creative.html">Programming research</a></nav>
 <h1>Suman Kanda<br>Building small, verifiable web applications.</h1>
 <p class="intro">Business and Information Systems student at NJIT, graduating May 2027. My interests span AI and technology research, business operations, entrepreneurship, and IT systems.</p>
 <div aria-label="Presentation options"><button aria-pressed="true" data-layout="story">Case study view</button> <button aria-pressed="false" data-layout="grid">Project grid view</button></div>
 <p id="layout-status" role="status">Case study view</p>
 </header>
-<main>
+<main id="main">
+<section id="integrated-build">
+<h2>Review 3 · Integrated Build</h2>
+<p>For a technical internship reviewer: start with the problem, read my contribution, then open the implementation and check the evidence. The default case study view keeps each explanation in reading order; the optional grid helps a returning reader compare projects. Both use the same content, with one column on narrow screens.</p>
+<p><a href="../creative.html#integrated-build">Flash Tap app and checkpoint</a> · <a href="https://github.com/ItxSue/is218-research/tree/A99/portfolio">Portfolio source</a> · <a href="https://github.com/ItxSue/is218-research/blob/A99/portfolio/REVIEW3.md">Layout, links and accessibility check record</a></p>
+<p><strong>Evidence and authorship.</strong> The case studies below separate saved functionality from planned work. Codex implemented and tested the code at my request. Earlier reviewer comments concern the written controls and case-study example; they are not endorsements of this integrated build. My résumé supplies education and experience, and my own GitHub and LinkedIn profiles are linked above.</p>
+<p><strong>Classmate task.</strong> Find the Flash Tap repository, identify one completed check and one remaining limitation, and explain my group contribution. Then swap roles and record actual feedback.</p>
+</section>
 <div id="projects">
 <h2>Current projects</h2>
 <article>
 <h3>Flash Tap</h3>
-<p>A reaction practice tool with accounts and a private history of saved attempts. The first slice connects signup, a waiting cue, a measured response, saving the result, and sign-out.</p>
+<p>A reaction practice tool with accounts and a private history of saved attempts. The integrated build connects signup, a waiting cue, a measured response, saving the result, sign-out and return access, plus display-name and password updates.</p>
 <p><strong>Design decision.</strong> Keep the button focused through “Wait…” and “TAP NOW” so the same control works with Space, Enter, or a pointer. The labels communicate the state alongside color.</p>
 <p><strong>Feedback and response.</strong> A reviewer asked which key to press and how to identify the cue. The research page was revised and the reviewer confirmed the explanation was clearer.</p>
-<p><strong>Checks.</strong> Server checks cover account access, result ownership, duplicate saves, validation, password hashing, and persistence across a new app instance. Safari verified signup, pointer gameplay, saving, and sign-out. Deterministic JavaScript checks exercised the keyboard and round transitions. The working interface needs a current human peer session.</p>
+<p><strong>Checks.</strong> Server checks cover account access, result ownership, duplicate saves, validation, password hashing, and persistence across a new app instance. Safari verified signup, pointer gameplay, saving, and sign-out. Deterministic JavaScript checks exercised the keyboard and round transitions. Review 3 checks also cover account updates, wrong passwords and expired sessions. Safari exercised Space activation and keyboard saving. A current human peer session remains pending.</p>
 <p><a href="https://github.com/ItxSue/is218-research/tree/A99/flash-tap">Code and setup</a> · <a href="https://github.com/ItxSue/is218-research/issues/1">Plan feedback and recheck</a></p>
 </article>
 <article>
 <h3>Bench &amp; Bolt</h3>
 <p>A fictional repair shop’s coordinator needs one queue for intake. The first slice saves a synthetic inquiry in SQLite and displays the exact fields in the coordinator queue.</p>
 <p><strong>Scope decision.</strong> Local staff intake uses one operating role. New inquiries are Pending review. Later acceptance and completion are described in the plan.</p>
-<p><strong>My work and help.</strong> I selected staff intake and used Codex to prepare the plan and implementation. Teammate implementation and cross-review remain to be recorded.</p>
+<p><strong>My work and help.</strong> I selected staff intake and used Codex to prepare the plan and implementation. My teammate reports work in progress on clearer status labels, navigation, and validation for Pending Review → Accepted → Completed. I have not verified or merged that code; the saved slice here implements intake and queue display. Current cross-review remains to be recorded.</p>
 <p><strong>Checks.</strong> Intake checks cover invalid fields, escaping, form tokens, and persistence. A reviewer clarified the plan’s transition names and rechecked the revised example.</p>
 <p><a href="https://github.com/ItxSue/is218-group-customer-studio">Private project repository</a> · <a href="https://github.com/ItxSue/is218-group-customer-studio/blob/main/PLAN.md">Project plan</a></p>
 </article>
@@ -60,11 +68,11 @@ ul{padding-left:1.3rem}footer{border-top:1px solid #c3d0c7}a:focus-visible,butto
 <section>
 <h2>What I’m developing</h2>
 <p>The next step is to connect a user’s feedback to a code change, verify the change with a meaningful check, and explain the result in a short case study.</p>
-<p>These projects are classroom work in progress. Account maintenance, complete repair status handling, and broader application tests are planned for later stages.</p>
+<p>These projects are classroom work in progress. Flash Tap account maintenance is now implemented and checked. Complete repair status handling, verification of teammate code, and a current human usability review remain planned.</p>
 </section>
-<section><h2>Professional links</h2><p><a href="https://github.com/ItxSue">GitHub profile</a> · <a href="resume.html">Résumé draft</a></p><p><a href="https://www.linkedin.com/in/suman-kanda/">LinkedIn profile</a></p></section>
+<section><h2>Professional links</h2><p><a href="https://github.com/ItxSue">GitHub profile</a> · <a href="resume.html">Résumé</a></p><p><a href="https://www.linkedin.com/in/suman-kanda/">LinkedIn profile</a></p></section>
 </main>
-<footer><p>AI assistance — Codex helped draft content, implement the first slices, and run checks. Project records distinguish observed checks from planned work.</p></footer>
+<footer><p>AI assistance — Codex helped draft content, implement the applications, and run checks. Project records distinguish observed checks from planned work.</p></footer>
 <script>
 document.querySelectorAll("[data-layout]").forEach(button => {
     button.addEventListener("click", () => {

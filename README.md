@@ -1,4 +1,4 @@
-# IS218 research and Review 2 working slices
+# IS218 research and Review 3 integrated builds
 
 - [AI and programming research](creative.html)
 - [Career research](career.html)
@@ -13,3 +13,12 @@ Open the root `index.html` to preview both sites. The pages share a stylesheet a
 4. Record the decision and reason in the issue. For an accepted change, link the commit and the check, then ask the reviewer to retry. Close the issue after the retry verifies the fix. Leave unresolved issues open with a next step.
 
 Review 1 feedback and rechecks are in issue #1. Review 2 human observations are pending.
+
+
+## Review 3
+
+- [Creative Integrated Build](https://itxsue.github.io/is218-research/creative.html#integrated-build)
+- [Portfolio Integrated Build](https://itxsue.github.io/is218-research/portfolio/#integrated-build)
+- [Creative checks](flash-tap/REVIEW3.md) and [portfolio checks](portfolio/REVIEW3.md)
+
+Current human review and physical-phone observations remain clearly labeled pending.
