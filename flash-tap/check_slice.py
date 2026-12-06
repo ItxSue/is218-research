@@ -21,9 +21,12 @@ with tempfile.TemporaryDirectory() as directory:
     page = client.get("/")
     result = dict(csrf=token(page,"csrf"), round_id=token(page,"round_id"), milliseconds="245", user_id="999")
     assert client.post("/result", data=result | dict(milliseconds="-1")).status_code == 422
-    assert client.post("/result", data=result).status_code == 302
-    assert client.post("/result", data=result).status_code == 409
-    assert b"245 ms" in client.get("/").data
+    saved = client.post("/result", data=result)
+    assert saved.status_code == 302 and saved.headers["Location"].endswith("/#history")
+    duplicate = client.post("/result", data=result)
+    assert duplicate.status_code == 409 and b"Check your history" in duplicate.data
+    history = client.get("/")
+    assert b"245 ms" in history.data and b"Result saved." in history.data
     page = client.get("/")
     assert client.post("/signout", data=dict(csrf=token(page,"csrf"))).status_code == 302
     assert client.get("/").status_code == 302
@@ -57,7 +60,9 @@ with tempfile.TemporaryDirectory() as directory:
     page = restarted.get("/")
     expired_save = dict(csrf=token(page,"csrf"), round_id=token(page,"round_id"), milliseconds="350")
     with patch("itsdangerous.timed.time.time", return_value=time.time()+1900):
-        assert restarted.post("/result", data=expired_save).status_code == 401
+        expired = restarted.post("/result", data=expired_save)
+        assert expired.status_code == 401
+        assert b"This request did not save a result" in expired.data and b"Sign in" in expired.data
         assert restarted.get("/").status_code == 302
         assert restarted.get("/settings").status_code == 302
     with sqlite3.connect(database) as db:

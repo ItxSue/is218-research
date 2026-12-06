@@ -4,7 +4,7 @@ import secrets
 import sqlite3
 from datetime import timedelta
 from pathlib import Path
-from flask import Flask, abort, redirect, render_template, request, session, url_for
+from flask import Flask, abort, flash, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
 
 
@@ -40,6 +40,19 @@ def create_app(database=None):
     def private_response(response):
         response.headers["Cache-Control"] = "no-store"
         return response
+
+    def recovery_error(error):
+        messages = {
+            400: ("Reload this form", "The form token is no longer valid. Open the page again before trying to save."),
+            401: ("Sign in again", "Your session ended. This request did not save a result or change your account. Sign in to see your saved history, then start a new round."),
+            409: ("This round cannot be saved again", "It may already be saved, or another page replaced the round. Check your history before starting a new round."),
+            422: ("Result was not saved", "A result must be a whole number from 1 to 60000 milliseconds. Return to practice and try another round."),
+        }
+        title, explanation = messages[error.code]
+        return render_template("recovery.html", title=title, explanation=explanation), error.code
+
+    for code in (400, 401, 409, 422):
+        app.register_error_handler(code, recovery_error)
 
     @app.route("/<action>", methods=["GET", "POST"])
     def account(action):
@@ -124,7 +137,8 @@ def create_app(database=None):
             except sqlite3.IntegrityError:
                 abort(409)
         session.pop("round_id", None)
-        return redirect(url_for("game"))
+        flash("Result saved. Find your latest attempt at the top of your private history.")
+        return redirect(url_for("game", _anchor="history"))
 
     @app.post("/signout")
     def signout():

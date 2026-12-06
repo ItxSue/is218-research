@@ -22,3 +22,7 @@ Review 1 feedback and rechecks are in issue #1. Review 2 human observations are 
 - [Creative checks](flash-tap/REVIEW3.md) and [portfolio checks](portfolio/REVIEW3.md)
 
 Current human review and physical-phone observations remain clearly labeled pending.
+
+## Review 4
+
+[Improve and Hand Off](https://itxsue.github.io/is218-research/creative.html#improve-and-hand-off) links setup, tests, CI and the actual status of classmate review. See [handoff record](flash-tap/REVIEW4.md).

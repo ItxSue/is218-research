@@ -1,11 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flash Tap · Practice</title>
 <style>body{font:18px/1.6 system-ui;background:#f7f6f0;color:#14362e;max-width:48rem;margin:2rem auto;padding:1rem}button{font:inherit;padding:.7rem 1.2rem;cursor:pointer}#round{width:100%;height:14rem;background:#006052;color:white;border:0;font-size:2rem}#round.ready{background:#d5ee9a;color:#14362e}#save{margin:1rem 0}a{color:#006052}</style></head>
-<body><h1>Flash Tap</h1><p>Welcome, {{ display_name }}. <a href="{{ url_for('settings') }}">Account settings</a></p><p>Focus the round button. Press Space or Enter to start. Wait for “TAP NOW”, then press again. Clicking also works.</p>
+<body><h1>Flash Tap</h1><p>Welcome, {{ display_name }}. <a href="#history">Your saved history</a> · <a href="{{ url_for('settings') }}">Account settings</a></p><p>Focus the round button. Press Space or Enter to start. Wait for “TAP NOW”, then press again. Clicking also works. Save a finished result to keep it; starting another round discards an unsaved attempt.</p>
 <button id="round">Start round</button><p id="status" role="status">Ready for a practice attempt.</p>
 <form id="save" method="post" action="{{ url_for('save_result') }}" hidden>
 <input type="hidden" name="csrf" value="{{ session.csrf }}"><input type="hidden" name="round_id" value="{{ session.round_id }}"><input id="milliseconds" type="hidden" name="milliseconds"><button>Save result</button>
 </form>
-<h2>Your recent attempts</h2><p>These browser measurements are visible only in your account. Device and input latency affect the result.</p>
+<button id="replay" type="button" hidden>Try another round without saving</button>
+<h2 id="history" tabindex="-1">Your recent attempts</h2>
+{% for message in get_flashed_messages() %}<p id="saved-notice" role="status">{{ message }}</p>{% endfor %}
+<p>Newest first, up to 20 attempts. These browser measurements are visible only in your account. Device and input latency affect the result.</p>
 <ol>{% for result in results %}<li>{{ result[0] }} ms</li>{% else %}<li>No saved attempts yet.</li>{% endfor %}</ol>
 <form method="post" action="{{ url_for('signout') }}"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button>Sign out</button></form>
 <script>
@@ -23,6 +26,7 @@ button.addEventListener("click", () => {
         timer = setTimeout(() => {
             state = "ready";
             button.textContent = "TAP NOW";
+            status.textContent = "TAP NOW. Press Space or Enter, or click.";
             button.classList.add("ready");
             started = performance.now();
         }, 1800 + Math.random() * 3000);
@@ -38,6 +42,7 @@ button.addEventListener("click", () => {
         status.textContent = "Attempt complete. Save your result below.";
         document.getElementById("milliseconds").value = elapsed;
         document.getElementById("save").hidden = false;
+        document.getElementById("replay").hidden = false;
     }
 });
 button.addEventListener("keydown", event => {
@@ -46,5 +51,16 @@ button.addEventListener("keydown", event => {
         if (!event.repeat) button.click();
     }
 });
-button.focus();
+document.getElementById("replay").addEventListener("click", () => {
+    state = "idle";
+    button.classList.remove("ready");
+    button.textContent = "Start round";
+    status.textContent = "Unsaved attempt discarded. Ready for another round.";
+    document.getElementById("milliseconds").value = "";
+    document.getElementById("save").hidden = true;
+    document.getElementById("replay").hidden = true;
+    button.focus();
+});
+if (document.getElementById("saved-notice")) document.getElementById("history").focus();
+else button.focus();
 </script></body></html>
