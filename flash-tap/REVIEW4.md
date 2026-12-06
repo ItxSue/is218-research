@@ -29,9 +29,9 @@ December 6 deterministic JavaScript suite: passed Enter and Space, held-key prot
 
 December 6 site check: all 20 local links and fragments resolved. Git diff whitespace check passed.
 
-December 6 Safari: signed into the existing synthetic account, completed a 7297 ms attempt, navigated to retry with Option-Tab and discarded it. Confirmed Start round regained focus and controls reset. Completed a second 5652 ms attempt with Space, saved with the keyboard and saw the confirmation and 5652 ms at the top of history; focus moved to the history heading. Automation delays mean these are interface checks, not human reaction benchmarks.
+December 6 Safari: signed into the existing synthetic account, completed a 7297 ms attempt, navigated to retry with Option-Tab and discarded it. Confirmed Start round regained focus and controls reset. Completed a second 5652 ms attempt with Space, saved with the keyboard and saw the confirmation and 5652 ms at the top of history; focus moved to the history heading. After sign-out and a new sign-in, Safari showed the same 5652 ms result. Automation delays mean these are interface checks, not human reaction benchmarks.
 
-CI is configured to run the same three suites on push and pull request, with read-only permissions and temporary account-test databases. The actual hosted run outcome will be recorded after publishing; configuration alone is not a passing run.
+CI is configured to run the same three suites on push and pull request, with read-only permissions and temporary account-test databases. Hosted run [47703258577](https://github.com/ItxSue/is218-research/actions/runs/47703258577) completed successfully for implementation commit [bdf0489](https://github.com/ItxSue/is218-research/commit/bdf0489c60d63c9a257f5db002392480fb055bac). The [Pages deployment](https://github.com/ItxSue/is218-research/actions/runs/47703256458) also succeeded. These are observed hosted results, not a claim based only on workflow configuration.
 
 ## Actual classmate review — pending
 
