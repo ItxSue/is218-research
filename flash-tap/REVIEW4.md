@@ -33,9 +33,9 @@ December 6 Safari: signed into the existing synthetic account, completed a 7297 
 
 CI is configured to run the same three suites on push and pull request, with read-only permissions and temporary account-test databases. Hosted run [47703258577](https://github.com/ItxSue/is218-research/actions/runs/47703258577) completed successfully for implementation commit [bdf0489](https://github.com/ItxSue/is218-research/commit/bdf0489c60d63c9a257f5db002392480fb055bac). The [Pages deployment](https://github.com/ItxSue/is218-research/actions/runs/47703256458) also succeeded. These are observed hosted results, not a claim based only on workflow configuration.
 
-## Actual classmate review — pending
+## Actual classmate feedback — reported December 6
 
-The student said on December 6 that they can ask a classmate now. No current app review, peer-authored issue, coached/uncoached outcome or peer retest has yet been provided. Earlier issue #1 concerns written controls and case-study explanations and does not establish an uncoached app review.
+The student reported that a classmate played the app and said it was good. This records positive gameplay feedback relayed by the student. No specific problem, peer-authored issue, account/privacy task observations, role swap or repeat-task outcome was supplied. It is not recorded as a completed issue → fix → retest cycle. Earlier issue #1 concerns written controls and case-study explanations.
 
 Task: sign in, play and save a result, sign out and back in, locate the same result, check account updates and a second account's private history. Reviewer reports the exact confusing step, expected and actual behavior. Student and reviewer swap roles. Record their issue, link the resulting code change, ask the reviewer to repeat the same task, and record their actual retest. The [issue template](https://github.com/ItxSue/is218-research/issues/new?template=classmate-review.md) provides the fields.
 
@@ -45,4 +45,4 @@ Retained create_app(database) rather than a module-global app so tests use isola
 
 ## Limits and next steps
 
-Current classmate review, issue, a meaningful response to their finding and their retest remain pending. A physical-phone run is not claimed. App uses a loopback development server, client-supplied practice timing and local SQLite. Other already-signed-in sessions are not globally revoked by password change. Final demo can reuse the same checkpoint and show account access, replay, saved history after return, settings, tests and actual peer evidence once available.
+Detailed classmate task observations, an issue, a meaningful response to their finding and their retest remain pending; positive gameplay feedback has been reported. A physical-phone run is not claimed. App uses a loopback development server, client-supplied practice timing and local SQLite. Other already-signed-in sessions are not globally revoked by password change. Final demo can reuse the same checkpoint and show account access, replay, saved history after return, settings, tests and actual peer evidence once available.
