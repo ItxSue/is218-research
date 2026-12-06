@@ -21,13 +21,21 @@ ul{padding-left:1.3rem}footer{border-top:1px solid #c3d0c7}a:focus-visible,butto
 <body>
 <a href="#main" style="display:block;padding:.5rem 1.5rem">Skip to content</a>
 <header>
-<nav aria-label="Portfolio links"><a href="https://github.com/ItxSue">GitHub</a><a href="https://www.linkedin.com/in/suman-kanda/">LinkedIn</a><a href="resume.html">Résumé</a><a href="../career.html">Career research</a><a href="../creative.html">Programming research</a></nav>
+<nav aria-label="Portfolio links"><a href="#projects">Projects</a><a href="#group-contribution">My group contribution</a><a href="https://github.com/ItxSue">GitHub</a><a href="https://www.linkedin.com/in/suman-kanda/">LinkedIn</a><a href="resume.html">Résumé</a><a href="../career.html">Career research</a><a href="../creative.html">Programming research</a></nav>
 <h1>Suman Kanda<br>Building small, verifiable web applications.</h1>
 <p class="intro">Business and Information Systems student at NJIT, graduating May 2027. My interests span AI and technology research, business operations, entrepreneurship, and IT systems.</p>
 <div aria-label="Presentation options"><button aria-pressed="true" data-layout="story">Case study view</button> <button aria-pressed="false" data-layout="grid">Project grid view</button></div>
 <p id="layout-status" role="status">Case study view</p>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
+<section id="improve-and-hand-off">
+<h2>Review 4 · Improve and Hand Off</h2>
+<p>For an internship reviewer, each case study connects the problem, my contribution and checked evidence. Use <a href="#flash-tap">Flash Tap</a> for the individual application or <a href="#group-contribution">My group contribution</a> for the repair intake work.</p>
+<p><a href="resume.html">Read my résumé</a> · <a href="https://github.com/ItxSue/is218-research/tree/A99/portfolio">Portfolio repository</a> · <a href="https://github.com/ItxSue/is218-research/blob/A99/portfolio/REVIEW4.md">Handoff and checks</a> · <a href="https://github.com/ItxSue/is218-research/actions/workflows/checks.yml">Automated checks</a></p>
+<p><strong>Improved December 6.</strong> Added direct case-study navigation and code links beside the group contribution. Updated Flash Tap with the current replay, history and CI evidence. These navigation improvements were identified during agent review; no new portfolio peer finding is claimed.</p>
+<p><strong>Reviewer task.</strong> Find my résumé, Flash Tap code, and the exact part I prepared for Bench &amp; Bolt. Explain what is implemented and what remains reported or planned. Record any confusing step, then retry the same task after the response and swap roles. <a href="https://github.com/ItxSue/is218-research/issues/new?template=portfolio-review.md">Portfolio review issue template</a>.</p>
+<p><strong>Current evidence limit.</strong> A classmate’s positive gameplay feedback has been relayed for Flash Tap. A current portfolio review issue, observed task result and peer retest have not been supplied. Full career reflection stays private in Canvas.</p>
+</section>
 <section id="integrated-build">
 <h2>Review 3 · Integrated Build</h2>
 <p>For a technical internship reviewer: start with the problem, read my contribution, then open the implementation and check the evidence. The default case study view keeps each explanation in reading order; the optional grid helps a returning reader compare projects. Both use the same content, with one column on narrow screens.</p>
@@ -37,19 +45,22 @@ ul{padding-left:1.3rem}footer{border-top:1px solid #c3d0c7}a:focus-visible,butto
 </section>
 <div id="projects">
 <h2>Current projects</h2>
-<article>
+<article id="flash-tap">
 <h3>Flash Tap</h3>
 <p>A reaction practice tool with accounts and a private history of saved attempts. The integrated build connects signup, a waiting cue, a measured response, saving the result, sign-out and return access, plus display-name and password updates.</p>
 <p><strong>Design decision.</strong> Keep the button focused through “Wait…” and “TAP NOW” so the same control works with Space, Enter, or a pointer. The labels communicate the state alongside color.</p>
 <p><strong>Feedback and response.</strong> A reviewer asked which key to press and how to identify the cue. The research page was revised and the reviewer confirmed the explanation was clearer.</p>
-<p><strong>Checks.</strong> Server checks cover account access, result ownership, duplicate saves, validation, password hashing, and persistence across a new app instance. Safari verified signup, pointer gameplay, saving, and sign-out. Deterministic JavaScript checks exercised the keyboard and round transitions. Review 3 checks also cover account updates, wrong passwords and expired sessions. Safari exercised Space activation and keyboard saving. A current human peer session remains pending.</p>
-<p><a href="https://github.com/ItxSue/is218-research/tree/A99/flash-tap">Code and setup</a> · <a href="https://github.com/ItxSue/is218-research/issues/1">Plan feedback and recheck</a></p>
+<p><strong>Checks.</strong> Server checks cover account access, result ownership, duplicate saves, validation, password hashing, and persistence across a new app instance. Safari verified signup, pointer gameplay, saving, and sign-out. Deterministic JavaScript checks exercised the keyboard and round transitions. Review 3 checks also cover account updates, wrong passwords and expired sessions. Safari exercised Space activation and keyboard saving. December 6 added replay/reset, save confirmation, history focus and error recovery. Hosted CI passed. The student reports that a classmate played the game and said it was good; detailed account-task observations and an issue/fix/retest remain undocumented.</p>
+<p><a href="../creative.html#improve-and-hand-off">Current app handoff</a> · <a href="https://github.com/ItxSue/is218-research/tree/A99/flash-tap">Code and setup</a> · <a href="https://github.com/ItxSue/is218-research/issues/1">Plan feedback and recheck</a></p>
 </article>
-<article>
+<article id="group-contribution">
 <h3>Bench &amp; Bolt</h3>
 <p>A fictional repair shop’s coordinator needs one queue for intake. The first slice saves a synthetic inquiry in SQLite and displays the exact fields in the coordinator queue.</p>
 <p><strong>Scope decision.</strong> Local staff intake uses one operating role. New inquiries are Pending review. Later acceptance and completion are described in the plan.</p>
 <p><strong>My work and help.</strong> I selected staff intake and used Codex to prepare the plan and implementation. My teammate reports work in progress on clearer status labels, navigation, and validation for Pending Review → Accepted → Completed. I have not verified or merged that code; the saved slice here implements intake and queue display. Current cross-review remains to be recorded.</p>
+<p><strong>My implemented scope.</strong> Staff intake validates the rider label, bike type, repair description and preferred day, saves a new Pending review inquiry in SQLite, and displays the stored queue. Codex implemented this slice at my request. The planned acceptance/completion transitions are not implemented in this verified version.</p>
+<p><a href="https://github.com/ItxSue/is218-group-customer-studio/blob/b1eb756f0990ed7051d6e3a396d4546fe64b7542/app.py#L37">My intake and persistence code · app.py</a> · <a href="https://github.com/ItxSue/is218-group-customer-studio/blob/b1eb756f0990ed7051d6e3a396d4546fe64b7542/templates/queue.html">Intake and queue interface</a> · <a href="https://github.com/ItxSue/is218-group-customer-studio/blob/b1eb756f0990ed7051d6e3a396d4546fe64b7542/check_slice.py">Validation and persistence checks</a></p>
+<p>The group repository is private and requires existing access. These links identify the verified source version; this public explanation lets a reader understand the contribution even when they cannot open the code.</p>
 <p><strong>Checks.</strong> Intake checks cover invalid fields, escaping, form tokens, and persistence. A reviewer clarified the plan’s transition names and rechecked the revised example.</p>
 <p><a href="https://github.com/ItxSue/is218-group-customer-studio">Private project repository</a> · <a href="https://github.com/ItxSue/is218-group-customer-studio/blob/main/PLAN.md">Project plan</a></p>
 </article>

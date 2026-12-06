@@ -26,3 +26,5 @@ Current human review and physical-phone observations remain clearly labeled pend
 ## Review 4
 
 [Improve and Hand Off](https://itxsue.github.io/is218-research/creative.html#improve-and-hand-off) links setup, tests, CI and the actual status of classmate review. See [handoff record](flash-tap/REVIEW4.md).
+
+[Portfolio Review 4 handoff](https://itxsue.github.io/is218-research/portfolio/#improve-and-hand-off) includes contribution code links, setup, checked links and the actual portfolio review status.
