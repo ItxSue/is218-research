@@ -17,7 +17,7 @@ class Links(HTMLParser):
 
 root = Path(__file__).resolve().parents[1]
 count = 0
-for relative in ['portfolio/index.html', 'portfolio/resume.html', 'creative.html', 'career.html']:
+for relative in ['portfolio/index.html', 'portfolio/resume.html', 'creative.html', 'career.html', 'group.html']:
     source = root / relative
     page = Links(source.read_text())
     for href in page.links:
