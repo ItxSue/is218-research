@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Setup and handoff · Bench &amp; Bolt</title><style>body{max-width:58rem;margin:3rem auto;padding:0 1.5rem;background:#fff5fa;color:#66364c;font:17px/1.7 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}a{color:inherit}h1{font-family:Georgia}</style><a href="../../index.html">Back to Suman’s vanity</a> · <a href="../../bench-and-bolt/">Open working app</a><h1>Setup and handoff</h1><pre># Bench &amp; Bolt — repair intake and handoff
+
+A local staff-only app for fictional bike repair inquiries. [Plan](PLAN.md) · [Customer notes](customer-kit/CUSTOMER-NOTES.md) · [Detailed check record](CHECKS.md)
+
+## Setup
+
+With Git and Python 3.12 on macOS/Linux:
+
+```sh
+git clone https://github.com/ItxSue/is218-group-customer-studio.git
+cd is218-group-customer-studio
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python app.py
+```
+
+The repository is private; an accepted invitation or other existing access is required to clone it. Open http://127.0.0.1:5052. Stop with Ctrl-C and restart with the last command. If the port is busy, use `PORT=5056 .venv/bin/python app.py` and open http://127.0.0.1:5056 instead. Each computer runs its own local app and database.
+
+SQLite data is in ignored `instance/repairs.sqlite3`. Restarting does not erase it. The process generates a session secret unless SECRET_KEY is provided; restarting can invalidate existing forms, so reload before submitting. This app must stay on loopback: it has form tokens but no public staff-authentication boundary. No real rider contact data, messages, appointments or payments belong in this demo.
+
+## First Working Slice
+
+[Shared checkpoint](https://itxsue.github.io/is218-research/group.html#first-working-slice) · [Source](app.py) · [Checks](check_slice.py) · [Pattern experiment](pattern_experiment.py)
+
+The intake validates the fictional rider label, bike type, repair description and preferred-day text, saves a generated ID as Pending review and displays the persisted inquiry in the queue. Invalid input creates no record. Existing Review 2 evidence was submitted November 18; this record carries it into the current shared workflow.
+
+A repository wrapper and direct parameterized SQL produced the same saved queue in `pattern_experiment.py`. Retained direct SQL for this bounded app; the factory accepts a database path for isolated tests. Current decision updates use one conditional UPDATE so a stale form cannot overwrite a different decision.
+
+## Integrated Build
+
+[Shared checkpoint](https://itxsue.github.io/is218-research/group.html#integrated-build) · [Implementation](app.py) · [Tests](check_slice.py) · [Actual checks](CHECKS.md)
+
+The complete local path is intake → generated ID and detail → queue → Accepted → Completed, with next-step text for the staff handoff. Pending review may alternatively become Declined. Completed and Declined are terminal. The server rejects a direct Pending review → Completed request and preserves the stored row. Queue and detail read the same SQLite record. A preferred day remains informational.
+
+December 7 checks passed valid/invalid intake, escaping, CSRF, all allowed transitions, forbidden transitions, terminal states, stale decisions, missing IDs and restart persistence. Safari saved city-bike inquiry #2, accepted and completed it, showed matching queue/detail state, then showed the same record after stopping and restarting the server. See CHECKS.md for exact expected/actual outcomes.
+
+The prepared fictional customer&#39;s one bounded change is a Needs follow-up boolean for pending inquiries. It is deferred at handoff to finish the original agreed workflow and its checks; it is not implemented, and a customer-reviewed deferral/acceptance conversation has not occurred. This is a prepared scenario request, not a new real customer interview. See the customer notes for the distinction.
+
+## Improve and Hand Off
+
+[Shared checkpoint](https://itxsue.github.io/is218-research/group.html#improve-and-hand-off) · [Setup above](#setup) · [Verification](CHECKS.md) · [CI](https://github.com/ItxSue/is218-group-customer-studio/actions/workflows/checks.yml)
+
+Give a reviewer this task without coaching:
+
+1. Create a fictional city-bike inquiry and note its ID.
+2. Locate the exact values in the queue and open the detail.
+3. Accept the inquiry; use its ID, description and next-step text to describe the staff handoff. Mark it completed.
+4. Restart the app and locate the same ID, values and final status.
+5. Report a specific confusing step in a real peer issue. Respond with a useful fix, have them repeat the same task and record the actual result. Swap roles.
+
+Use the [real peer issue template](https://github.com/ItxSue/is218-group-customer-studio/issues/new?template=workflow-review.md). Automated tests also exercise the forbidden pending-to-completed request, stale decisions and terminal transitions directly; the UI only presents allowed decisions.
+
+Agent-identified improvements added the missing status controls, saved detail, matching queue state and status-specific handoff text. No real classmate issue/fix/retest or teammate code check has been supplied for this working group build. Earlier feedback covers the written plan only; positive gameplay/portfolio comments concern separate individual projects.
+
+## Contributions and review status
+
+| Contributor | Evidence and status |
+| --- | --- |
+| Suman | Selected staff intake and scenario, approved the original work split and requested Codex implementation/checks. Contribution statement: “I selected staff intake and used Codex to implement and check validated intake, persisted queue/detail, status transitions and handoff instructions.” |
+| Codex | Authored the implementation, templates, tests, CI configuration and handoff record; ran the recorded software and Safari checks. This is assistance, not a human teammate review. |
+| Teammate | Previously reported status/navigation work in progress; no newer teammate commit was present on origin/main on December 7. On December 7, the student reported that the teammate saw the work and said it was good. This is positive feedback relayed by the student; no exact code checks or retest were supplied. Their implemented contribution and code cross-review remain unverified. zigzag1001 was invited on December 6; an invitation does not establish completed work. |
+| Real peer | Written-plan feedback is recorded in customer notes. Current group-app task, issue, useful response, retest and role swap remain pending. |
+| Simulated customer | Prepared scenario constraints mapped to the checked workflow; no completed acceptance conversation or customer-reviewed change deferral is claimed. |
+
+## Run checks
+
+```sh
+.venv/bin/python check_slice.py
+.venv/bin/python pattern_experiment.py
+```
+
+Tests use a temporary SQLite database, not the local demonstration records. The GitHub Actions workflow runs these commands on pushes and pull requests. Consult its actual run result rather than treating configured CI as a passing run.
+</pre></html>

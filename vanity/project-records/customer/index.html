@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Customer and peer notes · Bench &amp; Bolt</title><style>body{max-width:58rem;margin:3rem auto;padding:0 1.5rem;background:#fff5fa;color:#66364c;font:17px/1.7 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}a{color:inherit}h1{font-family:Georgia}</style><a href="../../index.html">Back to Suman’s vanity</a> · <a href="../../bench-and-bolt/">Open working app</a><h1>Customer and peer notes</h1><pre># Bench &amp; Bolt customer notes
+
+The student confirmed that the team chose Bench &amp; Bolt staff intake for Review 1. Simulated customer discussion and role confirmation are pending.
+
+- **Need.** Give the repair shop coordinator one queue for logging and reviewing bike repair inquiries.
+- **Options.** Staff walk-in intake or a rider self-service form with coordinator review.
+- **Selected scope.** Staff intake in a local app. One interface supports intake and review and keeps public access outside the first release.
+- **Proposed workflow.** See the [Review 1 plan](../PLAN.md) for the four stories, allowed status changes, checks and proposed owner roles.
+- **Decisions pending.** Discuss the chosen workflow with the simulated customer, confirm ownership and cross-review with the teammate, and record actual feedback here.
+
+Source: [IS218 customer simulator and course kit](http://keithwilliams.org/is218-studio/projects/customer-simulator.html).
+
+## Review 1 peer feedback
+
+The reviewer could not open the private plan. They expected a new inquiry to go from pending to in progress to completed and said the system should reject attempts to skip acceptance. The plan now illustrates the exact labels and the error message with a city-bike example. The reviewer endorsed the intake and queue review split and mutual cross-review. The reviewer rechecked the example shared as text and confirmed that Pending review → Accepted → Completed was clear. They also confirmed that the error explains why a skipped acceptance leaves the inquiry at Pending review. This recheck covered the written plan.
+
+## December 7 engineering assessment — separate from role-play
+
+The selected staff-intake scope now implements the four prepared stories from PLAN.md: intake, persisted queue, decisions and matching handoff/detail. CHECKS.md records actual server, Safari and process-restart results. Codex performed those checks; no customer-mode acceptance conversation occurred.
+
+The scenario&#39;s prepared single change is Needs follow-up, a boolean set/clear only while Pending review, retained read-only thereafter. Decision for this handoff: defer new flag scope to complete the original status workflow and verification. No implementation or customer-reviewed agreement to defer is claimed. Do not present this source-based assessment as a customer interview or human review.
+
+Current real group-app peer issue/fix/retest and teammate cross-review are not supplied. Earlier written-plan observations remain distinct. Teammate code was not present as a newer origin/main commit when checked December 7.
+
+December 7 teammate feedback relayed by the student: zigzag1001 saw the work and said it was good. No specific observed task, code check, problem, fix or retest was supplied. Record this positive response separately from unverified implementation and detailed cross-review.
+</pre></html>

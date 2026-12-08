@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Engineering check record · Bench &amp; Bolt</title><style>body{max-width:58rem;margin:3rem auto;padding:0 1.5rem;background:#fff5fa;color:#66364c;font:17px/1.7 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}a{color:inherit}h1{font-family:Georgia}</style><a href="../../index.html">Back to Suman’s vanity</a> · <a href="../../bench-and-bolt/">Open working app</a><h1>Engineering check record</h1><pre># Bench &amp; Bolt — actual engineering checks · December 7, 2026
+
+## Reproducible server checks
+
+`python check_slice.py` passed with Python 3.12 and the pinned Flask dependency:
+
+| Task | Observed result |
+| --- | --- |
+| Create Rider A city-bike inquiry | 302 to /inquiries/1, generated ID and Pending review detail; queue links to same ID and description. |
+| Blank/overlong rider, blank/overlong problem, unsupported bike, overlong day | 422, total row count remained one. |
+| Wrong form token | 400; no status or intake write. |
+| Script-like description | Escaped in rendered detail; no executable script element. |
+| Pending review directly to Completed | 422, “Accept the inquiry before marking it completed”; full stored row unchanged. |
+| Pending review to Accepted to Completed | 302 per valid decision; queue/detail agree; closed detail has no decision controls. |
+| Stale Pending review decision after acceptance | 409; Accepted stays stored. Conditional UPDATE also checks predecessor at write time. |
+| Each attempted change from Completed | 422 and stored row unchanged. |
+| Second inquiry to Declined, then attempted acceptance | Decline succeeds; reopening is rejected with 422. |
+| Missing inquiry ID | GET and status write return 404. |
+| New app instance with same database | Same IDs, values and final Completed/Declined states. |
+
+`python pattern_experiment.py` passed: repository wrapper and direct SQL produced the same saved queue. Retained direct SQL and made transition constraints explicit; app factory makes test stores independent.
+
+## Observed Safari and actual process restart
+
+Started the updated local server on port 5056, using the existing instance database. Inquiry #1 from the earlier slice remained Pending review. Created fictional “December demo rider”, city bike, “City bike brake cable needs adjustment”, “Tuesday requested”. Browser opened inquiry #2 as Pending review, with the day explicitly not booked. Accepted it: detail displayed Accepted and staff handoff instructions. Completed it: detail displayed Completed, a final communication next step and no further decisions. Queue showed the same Completed state and exact fields.
+
+Stopped the server process with Control-C and started a new server process against the same SQLite file. Reloaded the queue in Safari: inquiry #2, its fields and Completed status remained, alongside pending inquiry #1. A new process session secret requires stale forms to be reloaded; persistent inquiry data is independent of that session.
+
+## Scope assessment against prepared fictional customer stories
+
+Engineering checks cover all four prepared stories: validated intake with ID, stored queue/restart, permitted and rejected decisions, matching detail/handoff with no booking or payment promise. This is a source-based engineering assessment, not a simulated acceptance conversation, customer agreement or real client validation.
+
+Prepared Needs follow-up change: deferred to preserve the original workflow during final handoff; not implemented. A customer-reviewed deferral remains pending. No real peer app task or teammate code review was supplied, so those are not inferred from passing tests. The classmate&#39;s positive Flash Tap/portfolio feedback belongs to the separate individual projects.
+
+## CI
+
+Workflow: .github/workflows/checks.yml. Runs the two Python check commands with a temporary test database, read-only repository permissions and a five-minute timeout. Its observed hosted outcome is reported in the shared checkpoint if available; local passes above are separately verified.
+</pre></html>

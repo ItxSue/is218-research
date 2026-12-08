@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Project plan · Bench &amp; Bolt</title><style>body{max-width:58rem;margin:3rem auto;padding:0 1.5rem;background:#fff5fa;color:#66364c;font:17px/1.7 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}a{color:inherit}h1{font-family:Georgia}</style><a href="../../index.html">Back to Suman’s vanity</a> · <a href="../../bench-and-bolt/">Open working app</a><h1>Project plan</h1><pre># IS218 Group Customer Studio — Review 1 plan
+
+**Status:** The student confirmed that the team chose Bench &amp; Bolt staff intake. The teammate endorsed the work split. A peer gave initial feedback without access to this plan. The reviewer rechecked the revised status example shared as text. Simulated customer discussion is pending.
+
+Codex helped prepare the plan from the course kit. The detailed stories and work split are open for team review.
+
+[Customer notes](customer-kit/CUSTOMER-NOTES.md) · [Official customer scenarios](http://keithwilliams.org/is218-studio/projects/customer-simulator.html)
+
+## Customer and scope
+
+Bench &amp; Bolt is the fictional repair shop in the course kit. The workflow tracks a repair inquiry from staff intake through a decision.
+
+| Option | Workflow | Trade-off |
+| --- | --- | --- |
+| Walk-in intake queue | Staff enter the inquiry and review it in the same local app. | One interface and a short demo path. Customers rely on staff to enter inquiries. |
+| Self-service inquiry and staff review | Customers enter inquiries themselves and staff review the same queue. | More convenient intake, with public input validation and protected staff access to build and test. |
+
+**Selected scope:** Use the staff-only walk-in queue. A local app with one operating role keeps the demo focused on recording inquiries and communicating their status. Use fictional fixtures. Confirm the detailed workflow with the simulated customer.
+
+## Stories
+
+1. As the coordinator, I can enter a valid repair inquiry and receive its ID marked Pending review. Invalid fields create no record.
+2. As the coordinator, I can find the saved inquiry and its exact values in the queue, including after restarting the app.
+3. As the coordinator, I can accept or decline a pending inquiry and complete an accepted one. Invalid transitions preserve the stored record.
+4. As the coordinator, I can see the same status in the queue and detail view, with a clear next step to communicate to the rider.
+
+## Workflow and records
+
+The coordinator enters a synthetic rider label, selects the bike type and describes the problem. Saving returns a generated inquiry ID and opens its detail view. The coordinator reviews the inquiry in the queue and records a decision. Acceptance means the shop agrees to take the job. Completion records finished work. A preferred day is informational.
+
+Store the inquiry ID, synthetic rider label, bike type (`city`, `road`, or `other`), trimmed problem description (1–240 characters), optional preferred-day text (up to 40 characters), status and creation order. The queue and detail read the same stored record.
+
+| Current status | Allowed next status |
+| --- | --- |
+| Pending review | Accepted or Declined |
+| Accepted | Completed |
+| Completed | Terminal |
+| Declined | Terminal |
+
+**City-bike example.** A new inquiry starts at **Pending review**. When the shop agrees to take it, the coordinator selects **Accepted**. After the repair is finished, the coordinator selects **Completed**. If someone tries to go directly from Pending review to Completed, show “Accept the inquiry before marking it completed” and keep the record at Pending review.
+
+The demo uses fictional records on a local staff-only app. Payments, appointments, real contact details, quotes, inventory and external messaging are outside scope.
+
+## Architecture and planned checks
+
+A local browser interface sends intake and review forms to Flask. Flask validates fields and transitions on the server. SQLite stores the records and decisions across restarts. Apply a decision only if the current stored status matches the expected predecessor so a second request cannot overwrite the first.
+
+| Check | Expected result |
+| --- | --- |
+| Submit a valid city-bike inquiry | The detail shows a generated ID and the queue shows Pending review for that ID. |
+| Submit a blank problem, unsupported bike type or overlong input | Each request shows a validation error and creates no record. |
+| Accept and then complete one inquiry, and decline another | Queue and detail show the same final status for each record. |
+| Try completing a pending inquiry or changing a terminal status | The request is rejected and the original stored status stays intact. |
+| Stop and restart the app | The same IDs, field values and statuses are still visible. |
+
+These are planned checks for implementation. The plan milestone does not include a working build.
+
+## Proposed team responsibilities
+
+- **Student, intake owner:** Sketch the intake form and error states, implement intake and record creation, test valid and invalid submissions, and cross-review the decision workflow.
+- **Teammate, queue review owner:** Sketch the queue and decision detail, implement status changes, test allowed and rejected transitions, and cross-review the intake workflow.
+
+Both owners will run the restart check. For Review 1, ask a peer to trace a city-bike inquiry through acceptance and completion, then explain what should happen if the coordinator tries to complete a pending inquiry. Record the observation in a GitHub issue. The teammate endorsed both owners and the mutual cross-review.
+
+[Course guide](http://keithwilliams.org/is218-studio/projects/group.html) · [Customer simulator](http://keithwilliams.org/is218-studio/projects/customer-simulator.html)
+
+## Review 2 implementation
+
+The first slice saves validated intake to SQLite and shows its fields and Pending review status in the coordinator queue. [Run and verify](README.md). The server check passed valid intake, invalid fields, CSRF, escaping and persistence after a new app instance. Safari created inquiry #1 for the fictional Review demo rider with a city bike and loose brake cable and showed it in the queue.
+
+Codex implemented both intake and queue. The student selected staff intake in Review 1. Teammate implementation and cross-review for Review 2 are pending. The review of the revised written status example is earlier evidence, separate from trying the current app.
+
+A repository wrapper is being compared with the direct SQLite approach. Status decisions and completion remain planned work after this intake slice.
+
+## December 7 implementation update
+
+The current app now implements queue/detail consistency, accept/decline/complete decisions, rejection of skipped and terminal transitions, stale-decision protection and status-specific handoff text. [Current setup and checkpoint sections](README.md) · [Actual expected/observed checks](CHECKS.md). Earlier “planned” labels above describe the original milestone; this update records implemented and checked software, not human review or simulated customer acceptance. Teammate work and real peer retest remain unverified.
+</pre></html>
