@@ -1,16 +1,21 @@
 const modal=document.getElementById('window'),body=document.getElementById('window-body'),map=document.getElementById('drive-map'),scroll=document.getElementById('map-scroll'),car=document.getElementById('map-car'),nearName=document.getElementById('nearby-name'),openNearby=document.getElementById('open-nearby'),announcement=document.getElementById('drive-announcement');
 const driver=new ResumeMap.Drive(),keys={up:false,down:false,left:false,right:false},visited=new Set();
 let lastOpened,gameCleanup=()=>{},near=null,lastTime=0,arrival=0,suppressed=null,frame;
-function clearKeys(){Object.keys(keys).forEach(k=>keys[k]=false);document.querySelectorAll('[data-direction]').forEach(b=>b.classList.remove('pressed'));}
+function clearKeys(){Object.keys(keys).forEach(k=>keys[k]=false);}
 function openStop(id,trigger){if(modal.open)return;clearKeys();gameCleanup();lastOpened=trigger||map;suppressed=driver.nearby()?.id||id;arrival=0;body.replaceChildren(document.getElementById(id).content.cloneNode(true));modal.showModal();modal.scrollTop=0;document.getElementById('close-window').focus();if(id==='tap')setupJewels();visited.add(id);document.getElementById('visit-progress').textContent=visited.size+' of 8 places explored';document.querySelectorAll('[data-stop="'+id+'"],[data-shortcut="'+id+'"]').forEach(b=>b.classList.add('visited'));}
 document.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>openStop(button.dataset.open,button)));
 document.getElementById('close-window').addEventListener('click',()=>modal.close());modal.addEventListener('close',()=>{gameCleanup();clearKeys();lastTime=0;(lastOpened?.isConnected?lastOpened:map).focus({preventScroll:true});});
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();}});
 const keyMap={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'};
-map.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||modal.open)return;const direction=keyMap[e.key]||keyMap[e.key.toLowerCase()];if(direction){e.preventDefault();keys[direction]=true;}else if(e.key==='Enter'&&near&&e.target===map){e.preventDefault();openStop(near.id,map);}});
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||modal.open||e.target?.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName||''))return;
+ const rect=map.getBoundingClientRect();if(rect.bottom<=0||rect.top>=window.innerHeight)return;
+ const direction=keyMap[e.key]||keyMap[e.key.toLowerCase()];
+ if(direction){e.preventDefault();if(document.activeElement!==map)map.focus({preventScroll:true});keys[direction]=true;}
+ else if(e.key==='Enter'&&near&&e.target===map){e.preventDefault();openStop(near.id,map);}
+});
 window.addEventListener('keyup',e=>{const direction=keyMap[e.key]||keyMap[e.key.toLowerCase()];if(direction)keys[direction]=false;});
 map.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))map.focus({preventScroll:true});});map.addEventListener('focusout',e=>{if(!map.contains(e.relatedTarget))clearKeys();});window.addEventListener('blur',clearKeys);document.addEventListener('visibilitychange',()=>{clearKeys();lastTime=0;});
-document.querySelectorAll('[data-direction]').forEach(button=>{let active=false;const stop=()=>{if(active){active=false;keys[button.dataset.direction]=false;button.classList.remove('pressed');}};button.addEventListener('pointerdown',e=>{if(modal.open)return;e.preventDefault();clearKeys();map.focus({preventScroll:true});active=true;keys[button.dataset.direction]=true;button.classList.add('pressed');button.setPointerCapture(e.pointerId);});button.addEventListener('pointerup',stop);button.addEventListener('pointercancel',stop);button.addEventListener('lostpointercapture',stop);button.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();keys[button.dataset.direction]=true;}});button.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();keys[button.dataset.direction]=false;}});button.addEventListener('blur',stop);});
 openNearby.addEventListener('click',()=>{if(near)openStop(near.id,map);});
 document.getElementById('reset-car').addEventListener('click',()=>{driver.reset();clearKeys();suppressed=null;arrival=0;near=null;paint();updateNearby();map.focus({preventScroll:true});announcement.textContent='Car returned to the starting point.';});
 function paint(){car.style.left=(driver.x/12)+'%';car.style.top=(driver.y/7.6)+'%';car.style.setProperty('--heading',driver.angle+'deg');}
