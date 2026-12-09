@@ -6,26 +6,13 @@ document.querySelectorAll('[data-open]').forEach(button=>button.addEventListener
 document.getElementById('close-window').addEventListener('click',()=>modal.close());
 modal.addEventListener('close',()=>{gameCleanup();lastOpened?.focus();});
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();}});
-const video=document.getElementById('hero-film'),motion=document.getElementById('motion-toggle'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
-let paused=reduced.matches,hidden=false;
-function syncMotion(){
- document.body.classList.toggle('paused',paused||hidden);if(paused)document.getElementById('play-film').textContent='▶ Resume the film';motion.textContent=paused?'Play motion':'Pause motion';motion.setAttribute('aria-pressed',String(paused));
- if(paused||hidden){video.pause();}else{video.play().catch(()=>{});}
-}
-video.addEventListener('playing',()=>{video.classList.add('playing');document.getElementById('play-film').textContent='Film playing';});
-document.getElementById('play-film').addEventListener('click',()=>{paused=false;video.muted=true;syncMotion();video.play().catch(()=>{document.getElementById('play-film').textContent='Film unavailable · motion concept active';});});
-video.addEventListener('error',()=>video.classList.remove('playing'));
+const motion=document.getElementById('motion-toggle'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
+let paused=reduced.matches;
+function syncMotion(){document.body.classList.toggle('paused',paused);motion.textContent=paused?'Play motion':'Pause motion';motion.setAttribute('aria-pressed',String(paused));window.supercar.pause(paused);}
 motion.addEventListener('click',()=>{paused=!paused;syncMotion();});
 reduced.addEventListener('change',e=>{paused=e.matches;syncMotion();});
-document.addEventListener('visibilitychange',()=>{hidden=document.hidden;syncMotion();});
-const car=document.querySelector('.concept-car').cloneNode(true);car.removeAttribute('class');car.querySelectorAll('[id]').forEach(e=>{const old=e.id;e.id='display-'+old;car.querySelectorAll('[fill]').forEach(p=>{if(p.getAttribute('fill')==='url(#'+old+')')p.setAttribute('fill','url(#display-'+old+')');});});
-document.querySelector('.car-display').replaceChildren(car);
-const paints={silver:['#edf1f3','#aab6c1','#e6ecf2','#414d5a'],red:['#ff7272','#d01524','#f5363f','#4b0710'],black:['#7d8791','#242c35','#4c5964','#0c1118']};
-document.querySelectorAll('[data-color]').forEach(button=>button.addEventListener('click',()=>{
- document.querySelectorAll('[data-color]').forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
- car.querySelectorAll('#display-paint stop').forEach((stop,i)=>stop.setAttribute('stop-color',paints[button.dataset.color][i]));
-}));
-document.getElementById('scene-toggle').addEventListener('click',e=>{const night=document.querySelector('.console').classList.toggle('night');e.currentTarget.setAttribute('aria-pressed',String(night));e.currentTarget.textContent=night?'Switch to daylight':'Switch to night';document.getElementById('scene-label').textContent=night?'NIGHT MODE':'TRACK MODE';});
+document.querySelectorAll('[data-color]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-color]').forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});window.supercar.finish(button.dataset.color);}));
+document.getElementById('scene-toggle').addEventListener('click',e=>{const night=document.querySelector('.console').classList.toggle('night');e.currentTarget.setAttribute('aria-pressed',String(night));e.currentTarget.textContent=night?'Switch to daylight':'Switch to night';document.getElementById('scene-label').textContent=night?'NIGHT MODE':'TRACK MODE';window.supercar.night(night);});
 syncMotion();
 function setupJewels(){
  const board=document.getElementById('heist-board'), stats=document.getElementById('heist-stats'), message=document.getElementById('heist-message'), prize=document.getElementById('heist-prize');
