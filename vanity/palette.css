@@ -1,0 +1,20 @@
+/* Layout-only previews. Destination dialogs and project applications are untouched. */
+[data-palette="coast"]{--preview-bg:#edf4fc;--preview-ink:#193c66;--preview-accent:#347eb4;--preview-muted:#698aa8;--preview-panel:#dceaf8;--preview-line:#aec8df;--preview-sea1:#c9e7fa;--preview-sea2:#9dcae7;--preview-land1:#f5f2dc;--preview-land2:#d8e4c1}
+[data-palette="clay"]{--preview-bg:#faf0e8;--preview-ink:#68392e;--preview-accent:#bc633d;--preview-muted:#aa8573;--preview-panel:#f0ded0;--preview-line:#d5b5a0;--preview-sea1:#e6ddd5;--preview-sea2:#c8d3cf;--preview-land1:#f5ddbb;--preview-land2:#dfbd94}
+[data-palette="orchid"]{--preview-bg:#f3effc;--preview-ink:#493b72;--preview-accent:#8c65bd;--preview-muted:#9787b4;--preview-panel:#e9dff7;--preview-line:#c9b4df;--preview-sea1:#ded9f3;--preview-sea2:#bbbfe2;--preview-land1:#f3e6dd;--preview-land2:#d9d5be}
+[data-palette="pine"]{--preview-bg:#eaf2eb;--preview-ink:#244d40;--preview-accent:#4c8062;--preview-muted:#7a9987;--preview-panel:#d7e8da;--preview-line:#a9c7af;--preview-sea1:#c8e3db;--preview-sea2:#9dc6bd;--preview-land1:#eee7c6;--preview-land2:#c7d5a2}
+.map-page[data-palette]{background:var(--preview-bg);color:var(--preview-ink)}
+.map-page[data-palette] .map-header,.map-page[data-palette] .below-map,.map-page[data-palette] .map-footer{border-color:var(--preview-line)}
+.map-page[data-palette] .map-intro h1,.map-page[data-palette] .intro-directions p{color:var(--preview-ink)}
+.map-page[data-palette] .map-intro h1 em,.map-page[data-palette] .map-intro .eyebrow{color:var(--preview-accent)}
+.map-page[data-palette] .intro-directions>span,.map-page[data-palette] .map-footer,.map-page[data-palette] .map-brand small,.map-page[data-palette] .how-to>p:not(.eyebrow){color:var(--preview-muted)}
+.map-page[data-palette] .map-shell,.map-page[data-palette] .map-bottom,.map-page[data-palette] .map-toolbar{border-color:var(--preview-line)}
+.map-page[data-palette] .map-toolbar,.map-page[data-palette] .map-bottom,.map-page[data-palette] .map-header nav button{background:var(--preview-panel);color:var(--preview-ink)}
+.map-page[data-palette] .map-bottom button{background:var(--preview-accent);border-color:var(--preview-accent)}
+.map-page[data-palette] .map-bottom .reset-car{background:none;border-color:var(--preview-line);color:var(--preview-muted)}
+.map-page[data-palette] .map-stop .stop-label{background:var(--preview-bg);border-color:var(--preview-line)}
+.map-page[data-palette] .stop-label::after{background:var(--preview-bg);border-color:var(--preview-line)}
+.map-page[data-palette] .stop-label strong,.map-page[data-palette] .destination-list button{color:var(--preview-ink)}
+.map-page[data-palette] .stop-label small,.map-page[data-palette] .map-edition{color:var(--preview-muted)}
+.map-page[data-palette] .destination-list button{border-color:var(--preview-line)}
+[data-palette] #atlas-sea stop:first-child{stop-color:var(--preview-sea1)}[data-palette] #atlas-sea stop:last-child{stop-color:var(--preview-sea2)}[data-palette] #atlas-land stop:first-child{stop-color:var(--preview-land1)}[data-palette] #atlas-land stop:last-child{stop-color:var(--preview-land2)}

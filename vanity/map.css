@@ -12,3 +12,6 @@
 .map-car{left:0;top:0;transform:translate3d(var(--car-x,0px),var(--car-y,0px),0) translate(-50%,-50%) rotate(var(--heading,0deg));will-change:transform;backface-visibility:hidden;transition:none}
 
 .app-launch-actions{display:flex;flex-direction:column;gap:13px;align-items:flex-start;min-width:220px}.app-launch-actions .action{white-space:normal;text-align:center;font-size:12px}.team-host-link{font-size:12px;color:#719278;line-height:1.6}@media(max-width:600px){.app-launch-actions{min-width:0;width:100%}}
+
+/* Make the portfolio owner’s name prominent. */
+.map-brand{font-size:31px;gap:17px}.map-brand>span{font-size:21px;letter-spacing:1.8px;line-height:1.25;padding-left:18px}.map-brand small{font-size:8px;letter-spacing:1.8px;margin-top:7px}@media(max-width:600px){.map-brand{font-size:27px;gap:12px}.map-brand>span{font-size:15px;letter-spacing:1px;padding-left:12px}.map-brand small{font-size:6px;letter-spacing:.8px}.map-header nav{gap:9px}.map-header nav>a{font-size:9px}}
