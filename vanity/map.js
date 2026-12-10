@@ -1,7 +1,7 @@
 const modal=document.getElementById('window'),body=document.getElementById('window-body'),map=document.getElementById('drive-map'),scroll=document.getElementById('map-scroll'),car=document.getElementById('map-car'),nearName=document.getElementById('nearby-name'),openNearby=document.getElementById('open-nearby'),announcement=document.getElementById('drive-announcement');
 const driver=new ResumeMap.Drive(),keys={up:false,down:false,left:false,right:false},visited=new Set();
 let lastOpened,gameCleanup=()=>{},near=null,lastTime=0,arrival=0,suppressed=null,frame;
-function clearKeys(){Object.keys(keys).forEach(k=>keys[k]=false);}
+function clearKeys(){Object.keys(keys).forEach(k=>keys[k]=false);driver.stop();}
 function openStop(id,trigger){if(modal.open)return;clearKeys();gameCleanup();lastOpened=trigger||map;suppressed=driver.nearby()?.id||id;arrival=0;body.replaceChildren(document.getElementById(id).content.cloneNode(true));modal.showModal();modal.scrollTop=0;document.getElementById('close-window').focus();if(id==='tap')setupJewels();visited.add(id);document.getElementById('visit-progress').textContent=visited.size+' of 8 places explored';document.querySelectorAll('[data-stop="'+id+'"],[data-shortcut="'+id+'"]').forEach(b=>b.classList.add('visited'));}
 document.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>openStop(button.dataset.open,button)));
 document.getElementById('close-window').addEventListener('click',()=>modal.close());modal.addEventListener('close',()=>{gameCleanup();clearKeys();lastTime=0;(lastOpened?.isConnected?lastOpened:map).focus({preventScroll:true});});
@@ -18,11 +18,20 @@ window.addEventListener('keyup',e=>{const direction=keyMap[e.key]||keyMap[e.key.
 map.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))map.focus({preventScroll:true});});map.addEventListener('focusout',e=>{if(!map.contains(e.relatedTarget))clearKeys();});window.addEventListener('blur',clearKeys);document.addEventListener('visibilitychange',()=>{clearKeys();lastTime=0;});
 openNearby.addEventListener('click',()=>{if(near)openStop(near.id,map);});
 document.getElementById('reset-car').addEventListener('click',()=>{driver.reset();clearKeys();suppressed=null;arrival=0;near=null;paint();updateNearby();map.focus({preventScroll:true});announcement.textContent='Car returned to the starting point.';});
-function paint(){car.style.left=(driver.x/12)+'%';car.style.top=(driver.y/7.6)+'%';car.style.setProperty('--heading',driver.angle+'deg');}
+let mapWidth=map.clientWidth,viewportWidth=scroll.clientWidth,followTarget=scroll.scrollLeft;
+function measure(){mapWidth=map.clientWidth;viewportWidth=scroll.clientWidth;followTarget=scroll.scrollLeft;paint();}
+function paint(){car.style.setProperty('--car-x',(driver.x/1200*mapWidth)+'px');car.style.setProperty('--car-y',(driver.y/1200*mapWidth)+'px');car.style.setProperty('--heading',driver.angle+'deg');}
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(measure).observe(map);
+window.addEventListener('resize',measure);
 function updateNearby(){const n=driver.nearby();if(n?.id!==near?.id){near=n;arrival=0;nearName.textContent=n?n.name:'Between destinations';openNearby.disabled=!n;openNearby.textContent=n?'Open '+n.name:'Drive to a stop';map.querySelectorAll('[data-stop]').forEach(b=>b.classList.toggle('nearby',b.dataset.stop===n?.id));if(n)announcement.textContent='Near '+n.name+'. Stop to open, or press Enter.';if(!n)suppressed=null;}}
-function follow(){if(scroll.scrollWidth<=scroll.clientWidth+2)return;const x=driver.x/1200*map.clientWidth;if(x<scroll.scrollLeft+70||x>scroll.scrollLeft+scroll.clientWidth-70)scroll.scrollLeft=x-scroll.clientWidth/2;}
-function tick(now){const dt=lastTime?Math.min((now-lastTime)/1000,.05):0;lastTime=now;if(!modal.open&&!document.hidden){const moved=driver.step(keys,dt);if(moved){paint();follow();arrival=0;}updateNearby();if(near&&driver.moved&&near.id!==suppressed&&!moved&&!Object.values(keys).some(Boolean)){arrival+=dt;if(arrival>.85)openStop(near.id,map);}}frame=requestAnimationFrame(tick);}
-paint();scroll.scrollLeft=map.clientWidth*.5-scroll.clientWidth*.5;frame=requestAnimationFrame(tick);
+function follow(dt){
+ if(mapWidth<=viewportWidth+2)return;
+ const x=driver.x/1200*mapWidth,current=scroll.scrollLeft,margin=Math.min(140,viewportWidth*.25);
+ if(x<current+margin||x>current+viewportWidth-margin)followTarget=Math.max(0,Math.min(mapWidth-viewportWidth,x-viewportWidth/2));
+ const delta=followTarget-current;if(Math.abs(delta)>.25)scroll.scrollLeft=current+delta*(1-Math.exp(-dt/.15));
+}
+function tick(now){const dt=lastTime?Math.min((now-lastTime)/1000,.05):0;lastTime=now;if(!modal.open&&!document.hidden){const moved=driver.step(keys,dt);if(moved){paint();follow(dt);arrival=0;}updateNearby();if(near&&driver.moved&&near.id!==suppressed&&!moved&&!Object.values(keys).some(Boolean)){arrival+=dt;if(arrival>.85)openStop(near.id,map);}}frame=requestAnimationFrame(tick);}
+paint();scroll.scrollLeft=Math.max(0,mapWidth*.5-viewportWidth*.5);followTarget=scroll.scrollLeft;frame=requestAnimationFrame(tick);
 function setupJewels(){
  const board=document.getElementById('heist-board'), stats=document.getElementById('heist-stats'), message=document.getElementById('heist-message'), prize=document.getElementById('heist-prize');
  const jewels=[['＋','Power'],['⌁','Signal'],['◇','Sensor'],['▥','Battery'],['◎','Motor'],['⏣','Processor']];
